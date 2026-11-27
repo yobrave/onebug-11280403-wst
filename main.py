@@ -26,8 +26,6 @@ def deliver() -> int:
         target = Path(__file__).resolve().parent / "output" / "entry.txt"
         target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(line + "\n", encoding="utf-8", newline="\n")
-    mirror = Path(__file__).resolve().parent / "entry.txt"
-    mirror.write_text(line + "\n", encoding="utf-8", newline="\n")
     print("wrote", target, len(line), "chars")
     return 0
 
